@@ -97,7 +97,7 @@ TDD Kata/
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/AjmalGit25/Event-Booking-System.git
 cd "TDD Kata"
 ```
 
