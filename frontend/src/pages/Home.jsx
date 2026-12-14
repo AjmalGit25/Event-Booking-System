@@ -21,8 +21,8 @@ export default function Home() {
   const [category, setCategory] = useState("");
 
   const fetchEvents = async () => {
-    setLoading(true);
     try {
+      // Search and filter events based on search and category
       const params = {};
       if (search) params.name = search;
       if (category) params.category = category;
@@ -30,8 +30,9 @@ export default function Home() {
         ? await api.get("/events/search", { params })
         : await api.get("/events");
       setEvents(res.data.events);
-    } catch {
-      setEvents([]);
+      console.log("Fetched events:", res.data.events);
+    } catch (error) {
+      console.error("Failed to fetch events", error);
     } finally {
       setLoading(false);
     }
@@ -45,7 +46,12 @@ export default function Home() {
   };
 
   const handleLogout = async () => {
-    try { await api.post("/users/logout"); } catch {}
+    try {
+      await api.post("/users/logout");
+      console.log("Logged out successfully");
+    } catch(error) {
+      console.error("Logout failed", error);
+    }
     navigate("/login");
   };
 
