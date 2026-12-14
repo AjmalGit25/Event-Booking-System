@@ -44,6 +44,9 @@ This project is a RESTful full-stack application that allows users to:
 - React Router DOM v7
 - Axios
 - Tailwind CSS v4
+- Modern Routing
+- App.jsx for Outlet Serve
+- main.jsx for Client Routing
 
 ---
 
