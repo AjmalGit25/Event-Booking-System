@@ -45,8 +45,8 @@ This project is a RESTful full-stack application that allows users to:
 - Axios
 - Tailwind CSS v4
 - Modern Routing
-- App.jsx for Outlet Serve
-- main.jsx for Client Routing
+- App.jsx only for Application Layout
+- main.jsx only for Client Routing
 
 ---
 
