@@ -30,6 +30,14 @@ export const addEvent = async (req: Request, res: Response) => {
 
   } catch (error) {
     console.log("Error during add event: ", error);
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      error.code === 11000
+    ) {
+      return res.status(409).json({ message: "Duplicate event code found! Event code already exists!" });
+    }
     return res.status(500).json({ message: "Internal server error" });
   }
 }
