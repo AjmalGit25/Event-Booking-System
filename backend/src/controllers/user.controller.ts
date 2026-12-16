@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import bcrypt from "bcryptjs";
-import User from "../models/user.model.js";
+import { User } from "../models/user.model.js";
 import jwt from "jsonwebtoken";
 import * as z from "zod";
 
@@ -96,10 +96,10 @@ export const login = async (req: Request, res: Response) => {
 
     // Send Cookie ------------------------------------
     res.cookie("jwt", token, {
-      httpOnly: true,
+      httpOnly: true,             // JavaScript running in the browser cannot read cookie. This is intentional for security.
       secure: isProduction,
       sameSite: isProduction ? "none" : "lax",
-      maxAge: 24 * 60 * 60 * 1000       // 1 day
+      maxAge: 24 * 60 * 60 * 1000       // Expires in 1 day
     });
 
     return res.status(200).json({ message: "Login successful!", id: user._id, token });
@@ -118,3 +118,22 @@ export const logout = async (req: Request, res: Response) => {
 
   return res.status(200).json({ message: "Logged out successfully!" });
 }
+
+
+// ================== Me Route (To read JWT of Client) ===================
+export const getMe = async (req: Request, res: Response) => {
+  try {
+    const user = await User.findById(req.user!.userId).select("-password");
+    console.log("User found!: ", user);
+
+    if (!user) {
+      return res.status(401).json({ message: "User not found!" });
+    }
+
+    return res.status(200).json({ message: "User found!", user });
+
+  } catch (error) {
+    console.log("Error while finding user: ", error);
+    return res.status(500).json({ message: "Internal server error!" });
+  }
+};
