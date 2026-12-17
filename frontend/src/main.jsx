@@ -10,7 +10,6 @@ import Signup from "./pages/Signup.jsx";
 import EventDetail from "./pages/EventDetail.jsx";
 import Bookings from "./pages/Bookings.jsx";
 import NotFound from "./pages/NotFound.jsx";
-
 const router = createBrowserRouter([
   {
     path: "/", element: <App />,

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import api from "../api";
+import Navbar from "../components/Navbar";
 
 const CATEGORIES = ["concert", "conference", "sports", "theatre", "summit", "exhibition"];
 
@@ -14,7 +15,6 @@ const categoryColors = {
 };
 
 export default function Home() {
-  const navigate = useNavigate();
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -45,33 +45,13 @@ export default function Home() {
     fetchEvents();
   };
 
-  const handleLogout = async () => {
-    try {
-      await api.post("/users/logout");
-      console.log("Logged out successfully");
-    } catch(error) {
-      console.error("Logout failed", error);
-    }
-    navigate("/login");
-  };
-
   return (
     <div className="min-h-screen">
-      {/* Navbar */}
-      <nav className="flex items-center justify-between px-6 py-4 border-b border-white/10">
-        <span className="text-white text-xl font-bold tracking-tight">EventHub</span>
-        <div className="flex items-center gap-4">
-          <Link to="/bookings" className="text-sky-200 hover:text-white text-sm transition-colors">
-            My Bookings
-          </Link>
-          <button
-            onClick={handleLogout}
-            className="text-sm bg-white/10 hover:bg-white/20 text-white px-4 py-1.5 rounded-lg transition-colors"
-          >
-            Logout
-          </button>
-        </div>
-      </nav>
+      {/* ======================== Navbar ====================== */}
+      <Navbar/>
+
+
+      {/* ======================== Main Contents ====================== */}
 
       <div className="max-w-6xl mx-auto px-6 py-10">
         {/* Hero */}
@@ -111,7 +91,17 @@ export default function Home() {
         {loading ? (
           <div className="text-sky-200 text-center py-20">Loading events...</div>
         ) : events.length === 0 ? (
-          <div className="text-sky-200 text-center py-20">No events found.</div>
+          <div className="text-sky-200 text-center space-y-3 py-20">
+            <p>No events found.</p>
+            <div>
+              <p className="text-xs text-red-300">All Event routes are protected. You must need to signup or login to view and book events.</p>
+              <a 
+              href="https://drive.google.com/file/d/1x8nSpj2sd33phGl0xCqrxhf4jz1_SXQr/view" target="_blank" rel="noopener noreferrer" 
+              className="text-xs text-sky-400/50 hover:bg-sky-500 hover:text-slate-900 px-2 py-0.5 rounded-sm nounderline">
+                View Implementation Guidelines
+              </a>
+            </div>
+          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {events.map((event) => (
