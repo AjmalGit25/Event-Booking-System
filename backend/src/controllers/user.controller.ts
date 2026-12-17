@@ -102,7 +102,8 @@ export const login = async (req: Request, res: Response) => {
       maxAge: 24 * 60 * 60 * 1000       // Expires in 1 day
     });
 
-    return res.status(200).json({ message: "Login successful!", id: user._id, token });
+    const safeUser = await User.findOne({ email }).select("-password");
+    return res.status(200).json({ message: "Login successful!", token, user: safeUser });
 
   } catch (error) {
     console.log("Error while fetching login data!", error);
@@ -120,11 +121,10 @@ export const logout = async (req: Request, res: Response) => {
 }
 
 
-// ================== Me Route (To read JWT of Client) ===================
+// ================== GetMe Route (To read JWT of Client) ===================
 export const getMe = async (req: Request, res: Response) => {
   try {
     const user = await User.findById(req.user!.userId).select("-password");
-    console.log("User found!: ", user);
 
     if (!user) {
       return res.status(401).json({ message: "User not found!" });
