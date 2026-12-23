@@ -3,20 +3,22 @@ import bcrypt from "bcryptjs";
 import { User } from "../models/user.model.js";
 import jwt from "jsonwebtoken";
 import * as z from "zod";
+import { error } from "node:console";
 
 // =========================== Rgister/Signup ===========================
 export const register = async (req: Request, res: Response) => {
-  const { name, phone, age, email, password } = req.body;
+  const { fullName, phone, age, email, password } = req.body;
+  console.log(req.body);
 
-  if (!name || !phone || !age || !email || !password) {
+  if (!fullName || !phone || !age || !email || !password) {
     return res.status(400).json({ message: "All fields are required!" });
   }
 
   // Validate incoming data with zod
   const userSchema = z.object({
-    name: z.string().min(3, "First name must be at least 3 characters long").max(20),
+    fullName: z.string().min(3, "Full Name must be at least 3 characters long").max(20),
     phone: z.string().length(10, "Mobile number must be exactly 10 digits"),
-    age: z.number().min(18, "Age must be above 18 years"),
+    age: z.coerce.number().min(18, "Age must be above 18 years"),
     email: z.email("Please enter a valid email address"),
     password: z.string().min(6, "Password must be at least 6 characters long").max(12)
   });
@@ -25,15 +27,15 @@ export const register = async (req: Request, res: Response) => {
     const result = userSchema.safeParse(req.body);
 
     if (!result.success) {
-      return res.status(400).json({ message: "Invalid user data", errors: result.error.issues });
+      return res.status(400).json({ message: result.error.issues.map((err) => ({ field: err.path[0], message: err.message })) });
     }
 
-    const { name, phone, age, email, password } = result.data;
+    const { fullName, phone, age, email, password } = result.data;
 
     const hashedPassword = await bcrypt.hash(password, 12);
 
     await User.create({
-      name,
+      fullName,
       phone,
       age,
       email,
