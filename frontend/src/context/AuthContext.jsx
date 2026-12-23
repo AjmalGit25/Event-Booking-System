@@ -13,7 +13,7 @@ export const AuthProvider = ({ children }) => {
       try {
         const res = await api.get("/users/me");
         setUser(res.data.user);
-        console.log("User fetched:", res.data.user);
+        console.log("Printing user from Auth:", res.data.user);
       } catch {
         setUser(null);
       } finally {

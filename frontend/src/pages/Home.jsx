@@ -56,8 +56,8 @@ export default function Home() {
       <div className="max-w-6xl mx-auto px-6 py-10">
         {/* Hero */}
         <div className="mb-10">
-          <h1 className="text-4xl font-bold text-white mb-2">Discover Events</h1>
-          <p className="text-sky-200">Find and book the best events near you</p>
+          <h1 className="font-cormorant text-4xl font-bold text-white mb-2">Discover Amazing Events</h1>
+          <p className="font-fraunces text-sky-200 text-xl">Find and book the best events near you. Wedding Planners & Event Planning Services</p>
         </div>
 
         {/* Search & Filter */}
@@ -116,7 +116,7 @@ export default function Home() {
                   </span>
                   <span className="text-sky-200 text-sm">{event.seats} seats left</span>
                 </div>
-                <h2 className="text-white font-bold text-lg mb-1 group-hover:text-sky-200 transition-colors">
+                <h2 className="font-playfair text-white font-bold text-lg mb-1 group-hover:text-sky-200 transition-colors">
                   {event.name}
                 </h2>
                 <p className="text-sky-300 text-sm mb-4">{event.venue}</p>
